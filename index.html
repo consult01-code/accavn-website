@@ -222,8 +222,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&family=Noto+Sans+SC:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <style>
   :root{
     --bg:#F7F4EC;--surface:#FFFFFF;--surface-2:#F1ECE0;
@@ -352,6 +352,12 @@
   .svc li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
   .svc .price{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink)}
   .svc .price b{color:var(--primary);font-size:1.1rem;font-weight:800}
+  .svc-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .svc-cta a{flex:1 1 auto;text-align:center;padding:9px 12px;border-radius:10px;font-size:.88rem;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--primary)}
+  .svc-cta a[data-acca-chat]{background:var(--primary);border-color:var(--primary);color:#fff}
+  :root[data-theme="dark"] .svc-cta a[data-acca-chat]{color:#0e1613}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .svc-cta a[data-acca-chat]{color:#0e1613}}
+  .svc-cta a:hover{border-color:var(--primary)}
 
   /* Phần mềm kế toán */
   #phanmem{background:var(--surface-2)}
@@ -541,8 +547,9 @@
         <h1 style="margin-top:12px" data-i18n-html="hero_h1">Kế toán &amp; thuế <em>trọn gói</em> cho doanh nghiệp trong và ngoài nước tại Việt Nam</h1>
         <p class="lead" data-i18n="hero_lead">Chúng tôi lo toàn bộ sổ sách, tờ khai thuế và thủ tục pháp lý cho doanh nghiệp Việt Nam và doanh nghiệp nước ngoài kinh doanh tại Việt Nam — ở mọi quy mô — để bạn yên tâm tập trung phát triển kinh doanh.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#lienhe" data-i18n="hero_cta1">Nhận báo giá theo quy mô →</a>
-          <a class="btn btn-ghost" href="#dichvu" data-i18n="hero_cta2">Xem dịch vụ</a>
+          <a class="btn btn-primary" href="#lienhe" data-acca-chat data-i18n="hero_chat">💬 Tư vấn online miễn phí</a>
+          <a class="btn btn-ghost" href="https://zalo.me/0938847699" target="_blank" rel="noopener" data-i18n="hero_zalo">Chat Zalo 0938 847 699</a>
+          <a class="btn btn-ghost" href="#banggia" data-i18n="hero_cta1">Nhận báo giá theo quy mô →</a>
         </div>
         <div class="hero-trust">
           <div><b><span data-count="10">10</span><i>+</i></b><span data-i18n="trust1">năm kinh nghiệm kế toán – thuế</span></div>
@@ -580,6 +587,7 @@
             <li data-i18n="svc1_4">Tư vấn tối ưu chi phí hợp lý, hợp lệ</li>
           </ul>
           <div class="price"><span data-i18n="svc1_pa">Chỉ từ</span> <b data-i18n="svc1_amt">399.000 VNĐ</b><span data-i18n="svc1_pb">/tháng</span></div>
+          <div class="svc-cta"><a href="blog/dich-vu-ke-toan-tphcm.html" data-i18n="svc_more">Xem chi tiết →</a><a href="#lienhe" data-acca-chat data-i18n="svc_ask">Hỏi ngay</a></div>
         </article>
         <article class="svc">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 4v14H5V7z"/><path d="M9 12h6M9 16h6"/></svg></div>
@@ -591,6 +599,7 @@
             <li data-i18n="svc2_4">Nộp qua chữ ký số, đúng hạn 100%</li>
           </ul>
           <div class="price"><span data-i18n="svc2_pa">Trọn gói theo</span> <b data-i18n="svc2_pb">số lượng hóa đơn</b></div>
+          <div class="svc-cta"><a href="blog/dich-vu-bao-cao-thue.html" data-i18n="svc_more">Xem chi tiết →</a><a href="#lienhe" data-acca-chat data-i18n="svc_ask">Hỏi ngay</a></div>
         </article>
         <article class="svc">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l6-4 6 4v13"/><path d="M10 12h4M10 16h4"/></svg></div>
@@ -602,6 +611,7 @@
             <li data-i18n="svc3_4">Nhận giấy phép trong 3–5 ngày làm việc</li>
           </ul>
           <div class="price"><span data-i18n="svc3_pa">Nhận giấy phép trong</span> <b data-i18n="svc3_pb">3–5 ngày</b></div>
+          <div class="svc-cta"><a href="blog/thu-tuc-thanh-lap-cong-ty.html" data-i18n="svc_more">Xem chi tiết →</a><a href="#lienhe" data-acca-chat data-i18n="svc_ask">Hỏi ngay</a></div>
         </article>
         <article class="svc">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>
@@ -613,6 +623,7 @@
             <li data-i18n="svc4_4">Báo cáo đánh giá & đề xuất khắc phục</li>
           </ul>
           <div class="price"><span data-i18n="svc4_pa">Kiểm tra sơ bộ</span> <b data-i18n="svc4_pb">miễn phí</b></div>
+          <div class="svc-cta"><a href="blog/ra-soat-so-sach-ke-toan-quy-trinh.html" data-i18n="svc_more">Xem chi tiết →</a><a href="#lienhe" data-acca-chat data-i18n="svc_ask">Hỏi ngay</a></div>
         </article>
       </div>
     </div>
@@ -1037,6 +1048,10 @@
       de:"Wir übernehmen die gesamte Buchhaltung, Steuererklärungen und rechtlichen Formalitäten für vietnamesische und ausländische Unternehmen in Vietnam — jeder Größe — damit Sie sich auf Ihr Wachstum konzentrieren können."
     },
     hero_cta1:{vi:"Nhận báo giá theo quy mô →",en:"Get a quote for your size →",zh:"按规模获取报价 →",ko:"규모별 견적 받기 →",ja:"規模に応じた見積もり →",fr:"Obtenir un devis adapté →",ru:"Получить расчёт по масштабу →",de:"Angebot nach Größe erhalten →"},
+    hero_chat:{vi:"💬 Tư vấn online miễn phí",en:"💬 Free online consultation",zh:"💬 免费在线咨询",ko:"💬 무료 온라인 상담",ja:"💬 無料オンライン相談",fr:"💬 Conseil en ligne gratuit",ru:"💬 Бесплатная онлайн-консультация",de:"💬 Kostenlose Online-Beratung"},
+    hero_zalo:{vi:"Chat Zalo 0938 847 699",en:"Zalo / WhatsApp +84 938 847 699",zh:"Zalo / WhatsApp +84 938 847 699",ko:"Zalo / WhatsApp +84 938 847 699",ja:"Zalo / WhatsApp +84 938 847 699",fr:"Zalo / WhatsApp +84 938 847 699",ru:"Zalo / WhatsApp +84 938 847 699",de:"Zalo / WhatsApp +84 938 847 699"},
+    svc_more:{vi:"Xem chi tiết →",en:"Details (VI) →",zh:"详情（越南语）→",ko:"자세히 (베트남어) →",ja:"詳細（ベトナム語）→",fr:"Détails (VI) →",ru:"Подробнее (VI) →",de:"Details (VI) →"},
+    svc_ask:{vi:"Hỏi ngay",en:"Ask now",zh:"立即咨询",ko:"바로 문의",ja:"今すぐ相談",fr:"Poser une question",ru:"Спросить",de:"Jetzt fragen"},
     hero_cta2:{vi:"Xem dịch vụ",en:"View services",zh:"查看服务",ko:"서비스 보기",ja:"サービスを見る",fr:"Voir les services",ru:"Наши услуги",de:"Leistungen ansehen"},
     card_title:{vi:"Gói kế toán được chọn nhiều nhất",en:"Most popular accounting package",zh:"最受欢迎的会计套餐",ko:"가장 인기 있는 회계 패키지",ja:"人気No.1の会計プラン",fr:"Forfait comptable le plus choisi",ru:"Самый popular пакет учёта",de:"Beliebtestes Buchhaltungspaket"},
     card_sub:{vi:"Phù hợp doanh nghiệp trong & ngoài nước tại Việt Nam, mọi quy mô",en:"For local & foreign businesses in Vietnam, all sizes",zh:"适合在越南的本地及外资企业，不限规模",ko:"베트남 내 국내외 기업에 적합, 모든 규모",ja:"ベトナムの国内・外資企業に最適、規模不問",fr:"Pour entreprises locales & étrangères au Vietnam, toutes tailles",ru:"Для местных и иностранных компаний во Вьетнаме, любой размер",de:"Für in- und ausländische Unternehmen in Vietnam, jede Größe"},
@@ -1135,8 +1150,16 @@
     var sel=document.getElementById("langSel");
     var LOCALE={vi:"vi_VN",en:"en_US",zh:"zh_CN",ko:"ko_KR",ja:"ja_JP",fr:"fr_FR",ru:"ru_RU",de:"de_DE"};
     function setMeta(id,v){var m=document.getElementById(id);if(m)m.setAttribute("content",v);}
+    function loadCJK(lang){
+      var f={zh:"Noto+Sans+SC",ko:"Noto+Sans+KR",ja:"Noto+Sans+JP"}[lang];
+      if(!f||document.getElementById("cjk-"+lang))return;
+      var l=document.createElement("link");l.id="cjk-"+lang;l.rel="stylesheet";
+      l.href="https://fonts.googleapis.com/css2?family="+f+":wght@400;600;700&display=swap";
+      document.head.appendChild(l);
+    }
     function applyLang(lang){
       if(!lang)lang="vi";
+      loadCJK(lang);
       root.setAttribute("data-lang",lang);
       root.setAttribute("lang",lang);
       document.querySelectorAll("[data-i18n]").forEach(function(el){
@@ -1197,11 +1220,15 @@
     ["pcType","pcInv","pcEmp"].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("change",recalc);});
     recalc();
 
-    try{
-      if(window.QRCode){
-        new QRCode(document.getElementById("zaloqr"),{text:"https://zalo.me/0938847699",width:100,height:100,colorDark:"#0E4D3C",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
-      }
-    }catch(e){}
+    function drawZaloQR(){
+      try{
+        var box=document.getElementById("zaloqr");
+        if(window.QRCode&&box&&!box.firstChild){
+          new QRCode(box,{text:"https://zalo.me/0938847699",width:100,height:100,colorDark:"#0E4D3C",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+        }
+      }catch(e){}
+    }
+    if(window.QRCode)drawZaloQR(); else window.addEventListener("load",drawZaloQR);
 
     document.getElementById("leadForm").addEventListener("submit",function(e){
       e.preventDefault();
